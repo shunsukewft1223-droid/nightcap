@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#13201b" />
+<title>Nightcap — 手持ちバー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#13201b; --bg2:#182720; --surface:#1f312a; --surfaceHi:#274036;
+    --line:#33493d; --text:#f2ede0; --muted:#8fa596;
+    --amber:#e4a733; --amberDim:#7a5f28; --citrus:#bcd15a; --rust:#d98a4b;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0; background:var(--bg);}
+  body{
+    max-width:480px; margin:0 auto; min-height:100vh;
+    background:
+      radial-gradient(120% 60% at 80% -5%, rgba(228,167,51,.14), transparent 60%),
+      radial-gradient(90% 50% at 0% 0%, rgba(188,209,90,.06), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    padding:20px 16px calc(40px + env(safe-area-inset-bottom)); line-height:1.5;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .hero{display:flex; align-items:center; gap:12px; margin-bottom:4px;}
+  .wordmark{font-family:'Fraunces',Georgia,serif; font-style:italic; font-weight:600;
+    font-size:34px; letter-spacing:.5px; line-height:1;}
+  .subtitle{color:var(--muted); font-size:13px; margin:8px 2px 0;}
+  .summary{margin:14px 2px 18px; font-size:14px; color:var(--muted);}
+  .summary b{font-family:'Fraunces',Georgia,serif; font-style:italic; color:var(--amber); font-size:19px; padding:0 3px;}
+  .summary .g b{color:var(--citrus);}
+
+  .picker{background:var(--bg2); border:1px solid var(--line); border-radius:16px;
+    padding:6px 14px 14px; margin-bottom:18px;}
+  .pickToggle{width:100%; display:flex; justify-content:space-between; align-items:center;
+    background:none; border:none; color:var(--text); padding:10px 0; cursor:pointer;
+    font-size:14px; font-weight:600; font-family:inherit;}
+  .pickToggle .chev{color:var(--muted); font-size:12px;}
+  .actions{display:flex; gap:8px; margin:2px 0 12px;}
+  .miniBtn{background:none; border:1px solid var(--line); color:var(--muted);
+    border-radius:999px; padding:5px 12px; font-size:12px; cursor:pointer; font-family:inherit;}
+  .miniBtn:active{background:var(--surface);}
+  .catlabel{color:var(--muted); font-size:11px; letter-spacing:1.2px; margin:14px 0 8px; text-transform:uppercase;}
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{border:1px solid var(--line); background:var(--surface); color:var(--muted);
+    border-radius:999px; padding:7px 13px; font-size:13px; cursor:pointer; transition:.15s; font-family:inherit;}
+  .chip:active{transform:scale(.96);}
+  .chip.on{background:var(--amber); border-color:var(--amber); color:#20160a; font-weight:600;}
+
+  .tabs{display:flex; gap:6px; margin-bottom:16px; position:sticky; top:0; z-index:5;
+    background:linear-gradient(var(--bg),var(--bg) 70%,transparent); padding:6px 0 8px;}
+  .tab{flex:1; background:var(--surface); border:1px solid var(--line); color:var(--muted);
+    border-radius:12px; padding:9px 3px; font-size:12.5px; cursor:pointer; transition:.15s; font-family:inherit;}
+  .tab .n{font-family:'Fraunces',Georgia,serif; font-style:italic; margin-left:4px; font-size:15px;}
+  .tab.on{background:var(--surfaceHi); color:var(--text); border-color:var(--amber);}
+  .tab.on .n{color:var(--amber);}
+
+  .list{display:flex; flex-direction:column; gap:10px;}
+  .card{text-align:left; width:100%; border-radius:14px; padding:14px 16px;
+    border:1px solid var(--line); background:var(--surface); color:var(--text); transition:.18s;}
+  .card.make{background:var(--surfaceHi); border-color:rgba(228,167,51,.55);
+    box-shadow:0 0 0 1px rgba(228,167,51,.12), 0 8px 24px -14px rgba(228,167,51,.5);}
+  .card.almost{opacity:.9;}
+  .cardhead{display:flex; align-items:baseline; justify-content:space-between; gap:10px; cursor:pointer;}
+  .cname{font-size:16px; font-weight:600;}
+  .card.make .cname{color:#fff;}
+  .method{flex:0 0 auto; font-size:11px; color:var(--muted); border:1px solid var(--line);
+    border-radius:999px; padding:3px 9px;}
+  .card.make .method{color:var(--amber); border-color:var(--amberDim);}
+  .missrow{display:flex; align-items:baseline; gap:8px; margin-top:9px; flex-wrap:wrap;}
+  .misspill{font-size:12.5px; color:var(--citrus); border:1px dashed rgba(188,209,90,.5);
+    border-radius:999px; padding:3px 10px;}
+  .misshint{font-size:12px; color:var(--muted);}
+  .recipe{margin-top:11px; padding-top:11px; border-top:1px solid var(--line);
+    font-size:13.5px; color:var(--text); letter-spacing:.2px;}
+  .cardfoot{display:flex; align-items:center; gap:10px; margin-top:12px;}
+  .madeBtn{background:none; border:1px solid var(--amberDim); color:var(--amber);
+    border-radius:999px; padding:6px 14px; font-size:13px; cursor:pointer; font-family:inherit; transition:.15s;}
+  .madeBtn:active{background:var(--amber); color:#20160a;}
+  .madeCount{font-size:12px; color:var(--muted);}
+
+  .arec{border:1px solid var(--line); background:var(--surface); border-radius:14px; padding:13px 16px; margin-bottom:10px;}
+  .arowtop{display:flex; align-items:center; gap:12px;}
+  .amain{flex:1; display:flex; align-items:baseline; gap:8px; cursor:pointer; min-width:0;}
+  .aname{font-size:15px; font-weight:600;}
+  .notepill{font-size:10.5px; color:var(--citrus); border:1px solid rgba(188,209,90,.4); border-radius:999px; padding:2px 7px; flex:0 0 auto;}
+  .atimes{font-family:'Fraunces',Georgia,serif; font-style:italic; color:var(--amber); font-size:18px; flex:0 0 auto;}
+  .atimes small{font-family:-apple-system,sans-serif; font-style:normal; color:var(--muted); font-size:11px; margin-left:2px;}
+  .adec{background:none; border:1px solid var(--line); color:var(--muted); border-radius:8px;
+    width:28px; height:28px; font-size:16px; line-height:1; cursor:pointer; font-family:inherit; flex:0 0 auto;}
+  .adec:active{background:var(--surface);}
+  .memo{width:100%; margin-top:12px; background:var(--bg2); border:1px solid var(--line); color:var(--text);
+    border-radius:10px; padding:10px 12px; font-family:inherit; font-size:13.5px; line-height:1.65; resize:vertical; min-height:84px;}
+  .memo:focus{outline:none; border-color:var(--amberDim);}
+  .memoNote{font-size:11px; color:var(--muted); margin-top:6px;}
+
+  .card.locked{opacity:.5;}
+  .card.locked .cname{color:var(--muted);}
+  .card.locked .method{opacity:.7;}
+  .misslist{margin-top:9px; font-size:12.5px; color:var(--muted); line-height:1.55;}
+  .misslist b{color:var(--citrus); font-weight:600;}
+  .grouplabel{font-family:'Fraunces',Georgia,serif; font-style:italic; color:var(--muted);
+    font-size:15px; margin:20px 2px 10px; padding-bottom:6px; border-bottom:1px solid var(--line);}
+  .grouplabel:first-child{margin-top:2px;}
+
+  .shopItem{border:1px solid var(--line); background:var(--surface); border-radius:14px; padding:14px 16px; margin-bottom:10px;}
+  .shopTop{display:flex; align-items:center; gap:10px;}
+  .rank{font-family:'Fraunces',Georgia,serif; font-style:italic; font-size:20px; color:var(--amber); width:24px; flex:0 0 auto;}
+  .shopName{font-size:15px; font-weight:600; flex:1;}
+  .shopCount{flex:0 0 auto; font-size:12px; color:var(--citrus); background:rgba(188,209,90,.1); border-radius:999px; padding:4px 10px;}
+  .shopUnlocks{margin:9px 0 0 34px; color:var(--muted); font-size:12.5px; line-height:1.6;}
+
+  .empty{text-align:center; color:var(--muted); font-size:13.5px; padding:34px 10px; border:1px dashed var(--line); border-radius:14px;}
+  .foot{margin-top:22px; text-align:center; color:var(--muted); font-size:11px; line-height:1.7;}
+  .toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px);
+    background:var(--amber); color:#20160a; font-size:13px; font-weight:600; padding:9px 18px;
+    border-radius:999px; opacity:0; transition:.25s; pointer-events:none; z-index:20;}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+  <div class="hero">
+    <svg width="30" height="35" viewBox="0 0 40 46" fill="none" aria-hidden="true">
+      <path d="M5 7 H35 A15 12 0 0 1 20 22 A15 12 0 0 1 5 7 Z" stroke="var(--amber)" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M9 9 H31" stroke="var(--amber)" stroke-width="1.2" opacity="0.5"/>
+      <path d="M20 22 V37" stroke="var(--amber)" stroke-width="1.6"/>
+      <path d="M11 39 H29" stroke="var(--amber)" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="27" cy="4" r="2.2" fill="var(--citrus)"/>
+    </svg>
+    <div class="wordmark">Nightcap</div>
+  </div>
+  <div class="subtitle">手持ちの材料で、今つくれる一杯。</div>
+
+  <div id="app"></div>
+  <div class="foot">
+    材料をタップで在庫を切替・カードで詳細・「＋作った」で記録<br>
+    選んだ材料とのんだ記録は、この端末に保存されます
+  </div>
+  <div class="toast" id="toast"></div>
+
+<script>
+/* ---------------- data ---------------- */
+var CATS = [
+  {id:"base",label:"ベース"},{id:"mod",label:"リキュール・ビター"},
+  {id:"cs",label:"柑橘・甘味"},{id:"mix",label:"割り材"},{id:"other",label:"その他"}
+];
+var INGREDIENTS = [
+  {id:"gin",name:"ジン",cat:"base"},{id:"white_rum",name:"ホワイトラム",cat:"base"},
+  {id:"agricole",name:"アグリコールラム（コルコル）",cat:"base"},{id:"whiskey",name:"ウイスキー",cat:"base"},
+  {id:"tequila",name:"テキーラ（ブランコ）",cat:"base"},{id:"vodka",name:"ウォッカ",cat:"base"},
+  {id:"brandy",name:"ブランデー",cat:"base"},
+  {id:"cointreau",name:"コアントロー",cat:"mod"},{id:"sweet_vermouth",name:"スイートベルモット",cat:"mod"},
+  {id:"dry_vermouth",name:"ドライベルモット",cat:"mod"},{id:"campari",name:"カンパリ",cat:"mod"},
+  {id:"angostura",name:"アンゴスチュラビターズ",cat:"mod"},
+  {id:"lime",name:"ライム",cat:"cs"},{id:"lemon",name:"レモン果汁",cat:"cs"},
+  {id:"syrup",name:"ガムシロップ",cat:"cs"},{id:"honey",name:"はちみつ",cat:"cs"},
+  {id:"grenadine",name:"グレナデン",cat:"cs"},
+  {id:"soda",name:"炭酸水",cat:"mix"},{id:"tonic",name:"トニックウォーター",cat:"mix"},
+  {id:"cola",name:"コーラ",cat:"mix"},{id:"ginger_ale",name:"ジンジャーエール",cat:"mix"},
+  {id:"grapefruit",name:"グレープフルーツジュース",cat:"mix"},{id:"orange_juice",name:"オレンジジュース",cat:"mix"},
+  {id:"cranberry",name:"クランベリージュース",cat:"mix"},
+  {id:"mint",name:"ミント",cat:"other"},{id:"egg_white",name:"卵白",cat:"other"},{id:"salt",name:"塩",cat:"other"}
+];
+var NAME = {}; INGREDIENTS.forEach(function(i){ NAME[i.id]=i.name; });
+
+var COCKTAILS = [
+  {id:"gimlet",name:"ギムレット",m:"shake",req:["gin","lime","syrup"],r:"ジン45 : ライム15 : シロップ10〜15"},
+  {id:"gin_sour",name:"ジンサワー",m:"shake",req:["gin","lemon","syrup"],r:"ジン45 : レモン20 : シロップ15"},
+  {id:"white_lady",name:"ホワイトレディ",m:"shake",req:["gin","cointreau","lemon"],r:"ジン30 : コアントロー15 : レモン15"},
+  {id:"pink_gin",name:"ピンクジン",m:"stir",req:["gin","angostura"],r:"ジン60 ＋ アンゴスチュラ2〜3滴を氷でステア"},
+  {id:"gin_ricky",name:"ジンリッキー",m:"build",req:["gin","lime","soda"],r:"ジン45＋ライム1/2個、炭酸で満たす（無糖）"},
+  {id:"tom_collins",name:"トム・コリンズ",m:"shaketop",req:["gin","lemon","syrup","soda"],r:"ジン45・レモン20・シロップ15をシェイク→氷グラス→炭酸"},
+  {id:"gin_tonic",name:"ジントニック",m:"build",req:["gin","tonic","lime"],r:"ジン45＋トニック、ライム添え"},
+  {id:"gin_buck",name:"ジンバック",m:"build",req:["gin","ginger_ale","lemon"],r:"ジン45＋ジンジャーエール、レモンひと搾り"},
+  {id:"martini",name:"マティーニ",m:"stir",req:["gin","dry_vermouth"],r:"ジン60 : ドライベルモット10 をステア"},
+  {id:"martinez",name:"マルティネス",m:"stir",req:["gin","sweet_vermouth","cointreau","angostura"],r:"ジン45・スイートベルモット15・コアントロー1tsp・ビターズ1滴"},
+  {id:"negroni",name:"ネグローニ",m:"stir",req:["gin","sweet_vermouth","campari"],r:"ジン30 : スイートベルモット30 : カンパリ30"},
+  {id:"southside",name:"サウスサイド",m:"shake",req:["gin","lime","syrup","mint"],r:"ジン45・ライム15・シロップ15・ミント、シェイク"},
+  {id:"bees_knees",name:"ビーズニー",m:"shake",req:["gin","lemon","honey"],r:"ジン45・レモン20・ハニーシロップ15"},
+  {id:"daiquiri",name:"ダイキリ",m:"shake",req:[["white_rum","agricole"],"lime","syrup"],r:"ラム45 : ライム15 : シロップ15"},
+  {id:"rum_sour",name:"ラムサワー",m:"shake",req:[["white_rum","agricole"],"lemon","syrup"],r:"ラム45 : レモン20 : シロップ15"},
+  {id:"xyz",name:"XYZ",m:"shake",req:[["white_rum","agricole"],"cointreau","lemon"],r:"ホワイトラム30 : コアントロー15 : レモン15"},
+  {id:"mojito",name:"モヒート",m:"build",req:[["white_rum","agricole"],"lime","syrup","mint","soda"],r:"ラム45・ライム・シロップ・ミントを潰し、炭酸で満たす"},
+  {id:"rum_ricky",name:"ラムリッキー",m:"build",req:[["white_rum","agricole"],"lime","soda"],r:"ラム45＋ライム、炭酸で満たす（無糖）"},
+  {id:"cuba_libre",name:"クバ・リブレ",m:"build",req:[["white_rum","agricole"],"cola","lime"],r:"ラム45＋コーラ、ライムひと搾り"},
+  {id:"rum_collins",name:"ラムコリンズ",m:"shaketop",req:[["white_rum","agricole"],"lemon","syrup","soda"],r:"ラム45・レモン20・シロップ15をシェイク→炭酸"},
+  {id:"ti_punch",name:"ティ・パンチ",m:"build",req:["agricole","lime","syrup"],r:"アグリコールラム＋ライム＋シロップ少々、氷ひとつでステア"},
+  {id:"whiskey_sour",name:"ウイスキーサワー",m:"shake",req:["whiskey","lemon","syrup"],r:"ウイスキー45 : レモン20 : シロップ15"},
+  {id:"whiskey_sour_egg",name:"ウイスキーサワー（卵白）",m:"shake",req:["whiskey","lemon","syrup","egg_white"],r:"同上＋卵白。先に氷なしでドライシェイク→氷で本振り"},
+  {id:"gold_rush",name:"ゴールドラッシュ",m:"shake",req:["whiskey","honey","lemon"],r:"ウイスキー45・ハニーシロップ20・レモン20"},
+  {id:"highball",name:"ハイボール",m:"build",req:["whiskey","soda"],r:"ウイスキー45＋炭酸、たっぷり氷"},
+  {id:"mamie_taylor",name:"マミー・テイラー",m:"build",req:["whiskey","lime","ginger_ale"],r:"ウイスキー45＋ライム＋ジンジャーエール（スコッチで）"},
+  {id:"old_fashioned",name:"オールドファッションド",m:"build",req:["whiskey","syrup","angostura"],r:"ウイスキー60・シロップ1tsp・ビターズ2滴を氷でステア"},
+  {id:"manhattan",name:"マンハッタン",m:"stir",req:["whiskey","sweet_vermouth","angostura"],r:"ウイスキー45 : スイートベルモット15 ＋ビターズ2滴"},
+  {id:"boulevardier",name:"ブルヴァルディエ",m:"stir",req:["whiskey","sweet_vermouth","campari"],r:"ウイスキー30 : スイートベルモット30 : カンパリ30"},
+  {id:"whiskey_coke",name:"ウイスキーコーク",m:"build",req:["whiskey","cola"],r:"ウイスキー45＋コーラ、ライム添え"},
+  {id:"margarita",name:"マルガリータ",m:"shake",req:["tequila","cointreau","lime"],r:"テキーラ30 : コアントロー15 : ライム15（塩スノー）"},
+  {id:"paloma",name:"パロマ",m:"build",req:["tequila","grapefruit","soda","lime"],r:"テキーラ45＋GFジュース＋炭酸、ライム"},
+  {id:"tequila_sunrise",name:"テキーラサンライズ",m:"build",req:["tequila","orange_juice","grenadine"],r:"テキーラ45＋OJ、グレナデンを沈める"},
+  {id:"tequila_sour",name:"テキーラサワー",m:"shake",req:["tequila","lemon","syrup"],r:"テキーラ45・レモン20・シロップ15"},
+  {id:"moscow_mule",name:"モスコミュール",m:"build",req:["vodka","ginger_ale","lime"],r:"ウォッカ45＋ジンジャーエール＋ライム"},
+  {id:"cosmopolitan",name:"コスモポリタン",m:"shake",req:["vodka","cointreau","cranberry","lime"],r:"ウォッカ30・コアントロー15・クランベリー15・ライム10"},
+  {id:"screwdriver",name:"スクリュードライバー",m:"build",req:["vodka","orange_juice"],r:"ウォッカ45＋オレンジジュース"},
+  {id:"salty_dog",name:"ソルティドッグ",m:"build",req:["vodka","grapefruit","salt"],r:"ウォッカ45＋GFジュース、塩スノー"},
+  {id:"americano",name:"アメリカーノ",m:"build",req:["campari","sweet_vermouth","soda"],r:"カンパリ30・スイートベルモット30・炭酸"},
+  {id:"campari_soda",name:"カンパリソーダ",m:"build",req:["campari","soda"],r:"カンパリ45＋炭酸"},
+  {id:"campari_orange",name:"カンパリオレンジ",m:"build",req:["campari","orange_juice"],r:"カンパリ45＋オレンジジュース"},
+  {id:"sidecar",name:"サイドカー",m:"shake",req:["brandy","cointreau","lemon"],r:"ブランデー30 : コアントロー15 : レモン15"},
+  {id:"between_sheets",name:"ビトゥイーン・ザ・シーツ",m:"shake",req:["brandy",["white_rum","agricole"],"cointreau","lemon"],r:"ブランデー・ラム・コアントロー各20＋レモン10"}
+];
+var CMAP = {}; COCKTAILS.forEach(function(c){ CMAP[c.id]=c; });
+var METHOD = {shake:"シェイク",stir:"ステア",build:"ビルド",shaketop:"シェイク→炭酸"};
+var DEFAULT_INVENTORY = ["gin","white_rum","agricole","whiskey","cointreau","angostura","lime","lemon","syrup"];
+
+/* ---------------- storage (localStorage + memory fallback) ---------------- */
+var mem = {};
+function load(key, fallback){
+  try{ var v = window.localStorage.getItem(key); if(v!=null) return JSON.parse(v); }catch(e){ if(mem[key]!=null) return mem[key]; }
+  return fallback;
+}
+function save(key, val){
+  try{ window.localStorage.setItem(key, JSON.stringify(val)); }catch(e){ mem[key]=val; }
+}
+
+/* ---------------- state ---------------- */
+var savedInv = load("nightcap.inventory", null);
+var selected = {};
+(Array.isArray(savedInv) ? savedInv : DEFAULT_INVENTORY).forEach(function(id){ selected[id]=true; });
+var log = load("nightcap.log", {});      // { cocktailId: {count, last} }
+var tab = "make";
+var pickerOpen = true;
+var expanded = null;
+var logOpen = null;
+
+function saveInv(){ save("nightcap.inventory", Object.keys(selected)); }
+function saveLog(){ save("nightcap.log", log); }
+
+/* ---------------- logic ---------------- */
+function hasReq(req){
+  if(Array.isArray(req)) return req.some(function(id){ return selected[id]; });
+  return !!selected[req];
+}
+function hasReqIn(set, req){
+  if(Array.isArray(req)) return req.some(function(id){ return set[id]; });
+  return !!set[req];
+}
+function canMake(set, c){ return c.req.every(function(r){ return hasReqIn(set, r); }); }
+function missingOf(c){ return c.req.filter(function(r){ return !hasReq(r); }); }
+
+function compute(){
+  var makeable = COCKTAILS.filter(function(c){ return c.req.every(hasReq); });
+  var almost = [];
+  COCKTAILS.forEach(function(c){
+    var miss = c.req.filter(function(r){ return !hasReq(r); });
+    if(miss.length===1) almost.push({c:c, miss:miss[0]});
+  });
+  var madeNow = {}; makeable.forEach(function(c){ madeNow[c.id]=true; });
+  var next = INGREDIENTS.filter(function(i){ return !selected[i.id]; }).map(function(i){
+    var test = {}; for(var k in selected) test[k]=true; test[i.id]=true;
+    var unlocks = COCKTAILS.filter(function(c){ return !madeNow[c.id] && canMake(test,c); });
+    return {ing:i, unlocks:unlocks};
+  }).filter(function(x){ return x.unlocks.length>0; })
+    .sort(function(a,b){ return b.unlocks.length - a.unlocks.length; });
+  return {makeable:makeable, almost:almost, next:next};
+}
+function missLabel(req){
+  if(Array.isArray(req)) return req.map(function(id){ return NAME[id]; }).join(" / ");
+  return NAME[req];
+}
+var GROUPS = [
+  {key:"gin",label:"ジン"},{key:"rum",label:"ラム"},{key:"whiskey",label:"ウイスキー"},
+  {key:"tequila",label:"テキーラ"},{key:"vodka",label:"ウォッカ"},{key:"campari",label:"カンパリ"},
+  {key:"brandy",label:"ブランデー"}
+];
+function flat(req){ var out=[]; req.forEach(function(r){ Array.isArray(r)?out.push.apply(out,r):out.push(r); }); return out; }
+function baseGroupOf(c){
+  var f = flat(c.req);
+  if(f.indexOf("gin")>-1) return "gin";
+  if(f.indexOf("white_rum")>-1 || f.indexOf("agricole")>-1) return "rum";
+  if(f.indexOf("whiskey")>-1) return "whiskey";
+  if(f.indexOf("tequila")>-1) return "tequila";
+  if(f.indexOf("vodka")>-1) return "vodka";
+  if(f.indexOf("brandy")>-1) return "brandy";
+  if(f.indexOf("campari")>-1) return "campari";
+  return "gin";
+}
+
+/* ---------------- render ---------------- */
+function cardHTML(c){
+  var miss = missingOf(c);
+  var status = miss.length===0 ? "make" : (miss.length===1 ? "almost" : "locked");
+  var html = '<div class="card '+status+'" data-card="'+c.id+'">';
+  html += '<div class="cardhead" data-action="toggle-card" data-id="'+c.id+'">';
+  html += '<span class="cname">'+c.name+'</span><span class="method">'+METHOD[c.m]+'</span></div>';
+  if(status==="almost"){
+    html += '<div class="missrow"><span class="misspill">＋ '+missLabel(miss[0])+'</span>'
+          + '<span class="misshint">があれば作れる</span></div>';
+  } else if(status==="locked"){
+    html += '<div class="misslist">あと'+miss.length+'つ：<b>'
+          + miss.map(function(r){ return missLabel(r); }).join('</b>・<b>') + '</b></div>';
+  }
+  if(expanded===c.id){ html += '<div class="recipe">'+c.r+'</div>'; }
+  if(status==="make"){
+    var cnt = log[c.id] ? log[c.id].count : 0;
+    html += '<div class="cardfoot">'
+          + '<button class="madeBtn" data-action="made" data-id="'+c.id+'">＋ 作った</button>'
+          + (cnt>0 ? '<span class="madeCount">これまで '+cnt+' 回</span>' : '')
+          + '</div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function render(){
+  var s = compute();
+  var madeDistinct = Object.keys(log).filter(function(id){ return log[id] && log[id].count>0; }).length;
+  var invCount = Object.keys(selected).length;
+  var h = "";
+
+  h += '<div class="summary">今つくれる <b>'+s.makeable.length+'</b> 杯'
+     + '<span class="g"> ・ あと1つで <b>'+s.almost.length+'</b> 杯</span></div>';
+
+  /* picker */
+  h += '<div class="picker"><button class="pickToggle" data-action="toggle-picker">'
+     + '<span>材料をえらぶ（'+invCount+'）</span>'
+     + '<span class="chev">'+(pickerOpen?"閉じる ▲":"ひらく ▼")+'</span></button>';
+  if(pickerOpen){
+    h += '<div class="actions">'
+       + '<button class="miniBtn" data-action="reset-inv">初期の手持ちに戻す</button>'
+       + '<button class="miniBtn" data-action="clear-inv">全部外す</button></div>';
+    CATS.forEach(function(cat){
+      h += '<div class="catlabel">'+cat.label+'</div><div class="chips">';
+      INGREDIENTS.filter(function(i){ return i.cat===cat.id; }).forEach(function(i){
+        h += '<button class="chip'+(selected[i.id]?" on":"")+'" data-action="toggle-ing" data-id="'+i.id+'">'+i.name+'</button>';
+      });
+      h += '</div>';
+    });
+  }
+  h += '</div>';
+
+  /* tabs */
+  h += '<div class="tabs">'
+     + tabBtn("make","つくれる",s.makeable.length)
+     + tabBtn("almost","あと1つ",s.almost.length)
+     + tabBtn("shop","買い足し",s.next.length)
+     + tabBtn("log","記録",madeDistinct)
+     + tabBtn("all","ぜんぶ",COCKTAILS.length)
+     + '</div>';
+
+  /* panels */
+  if(tab==="make"){
+    h += '<div class="list">';
+    if(s.makeable.length===0) h += emptyBox("まだ作れる組み合わせがありません。<br>材料をいくつか選んでみてください。");
+    else s.makeable.forEach(function(c){ h += cardHTML(c); });
+    h += '</div>';
+  }
+  else if(tab==="almost"){
+    h += '<div class="list">';
+    if(s.almost.length===0) h += emptyBox("あと1つで届く一杯は今のところなし。<br>「買い足し」タブで次の一本を見てみましょう。");
+    else s.almost.forEach(function(x){ h += cardHTML(x.c); });
+    h += '</div>';
+  }
+  else if(tab==="all"){
+    GROUPS.forEach(function(g){
+      var items = COCKTAILS.filter(function(c){ return baseGroupOf(c)===g.key; });
+      if(items.length===0) return;
+      h += '<div class="grouplabel">'+g.label+' <span style="font-size:12px;opacity:.7">'+items.length+'</span></div>';
+      h += '<div class="list">';
+      items.forEach(function(c){ h += cardHTML(c); });
+      h += '</div>';
+    });
+  }
+  else if(tab==="shop"){
+    if(s.next.length===0) h += emptyBox("今の材料で作れるものは出しきっています。見事な布陣。");
+    else s.next.forEach(function(x, idx){
+      h += '<div class="shopItem"><div class="shopTop">'
+         + '<span class="rank">'+(idx+1)+'</span>'
+         + '<span class="shopName">'+x.ing.name+'</span>'
+         + '<span class="shopCount">＋'+x.unlocks.length+'杯</span></div>'
+         + '<div class="shopUnlocks">'+x.unlocks.map(function(c){return c.name;}).join(" ・ ")+'</div></div>';
+    });
+  }
+  else if(tab==="log"){
+    var rows = Object.keys(log).filter(function(id){
+        return log[id] && (log[id].count>0 || (log[id].note && log[id].note.trim())); })
+      .sort(function(a,b){ return log[b].count-log[a].count || (log[b].last||0)-(log[a].last||0); });
+    if(rows.length===0) h += emptyBox("まだ記録がありません。<br>作った一杯の「＋ 作った」を押すと、ここにたまっていきます。");
+    else rows.forEach(function(id){
+      var c = CMAP[id]; if(!c) return;
+      var hasNote = log[id].note && log[id].note.trim();
+      h += '<div class="arec">'
+         + '<div class="arowtop">'
+         + '<span class="amain" data-action="toggle-log" data-id="'+id+'">'
+         + '<span class="aname">'+c.name+'</span>'
+         + (hasNote ? '<span class="notepill">メモ</span>' : '')
+         + '</span>'
+         + '<span class="atimes">'+log[id].count+'<small>回</small></span>'
+         + '<button class="adec" data-action="unmade" data-id="'+id+'" title="1回取り消す">−</button>'
+         + '</div>';
+      if(logOpen===id){
+        var noteVal = (log[id].note||"").replace(/</g,"&lt;");
+        h += '<textarea class="memo" data-memo="'+id+'" placeholder="作ったレシピ・好みの分量・使った銘柄・気づきなど">'+noteVal+'</textarea>'
+           + '<div class="memoNote">メモはこの端末に自動保存されます</div>';
+      }
+      h += '</div>';
+    });
+  }
+
+  document.getElementById("app").innerHTML = h;
+}
+function tabBtn(id,label,n){
+  return '<button class="tab'+(tab===id?" on":"")+'" data-action="set-tab" data-tab="'+id+'">'
+       + label+'<span class="n">'+n+'</span></button>';
+}
+function emptyBox(msg){ return '<div class="empty">'+msg+'</div>'; }
+
+/* ---------------- toast ---------------- */
+var toastTimer=null;
+function toast(msg){
+  var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove("show"); },1400);
+}
+
+/* ---------------- events ---------------- */
+document.getElementById("app").addEventListener("click", function(e){
+  var el = e.target.closest("[data-action]"); if(!el) return;
+  var a = el.getAttribute("data-action");
+  var id = el.getAttribute("data-id");
+  if(a==="toggle-ing"){ if(selected[id]) delete selected[id]; else selected[id]=true; saveInv(); render(); }
+  else if(a==="toggle-picker"){ pickerOpen=!pickerOpen; render(); }
+  else if(a==="reset-inv"){ selected={}; DEFAULT_INVENTORY.forEach(function(x){selected[x]=true;}); saveInv(); render(); }
+  else if(a==="clear-inv"){ selected={}; saveInv(); render(); }
+  else if(a==="set-tab"){ tab=el.getAttribute("data-tab"); expanded=null; logOpen=null; render(); }
+  else if(a==="toggle-card"){ expanded = (expanded===id? null : id); render(); }
+  else if(a==="toggle-log"){ logOpen = (logOpen===id? null : id); render(); }
+  else if(a==="made"){
+    if(!log[id]) log[id]={count:0,last:0};
+    log[id].count++; log[id].last=Date.now(); saveLog();
+    toast(CMAP[id].name+" を記録（"+log[id].count+"回目）"); render();
+  }
+  else if(a==="unmade"){
+    if(log[id]){
+      log[id].count--;
+      if(log[id].count<0) log[id].count=0;
+      var keepNote = log[id].note && log[id].note.trim();
+      if(log[id].count<=0 && !keepNote){ delete log[id]; if(logOpen===id) logOpen=null; }
+      saveLog(); render();
+    }
+  }
+});
+
+/* memo auto-save without re-render (keeps textarea focus) */
+document.getElementById("app").addEventListener("input", function(e){
+  var t = e.target;
+  if(t && t.getAttribute && t.getAttribute("data-memo")!=null){
+    var id = t.getAttribute("data-memo");
+    if(!log[id]) log[id]={count:0,last:Date.now(),note:""};
+    log[id].note = t.value;
+    saveLog();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
