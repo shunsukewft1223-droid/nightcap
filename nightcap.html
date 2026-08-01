@@ -163,7 +163,21 @@ var INGREDIENTS = [
   {id:"cola",name:"コーラ",cat:"mix"},{id:"ginger_ale",name:"ジンジャーエール",cat:"mix"},
   {id:"grapefruit",name:"グレープフルーツジュース",cat:"mix"},{id:"orange_juice",name:"オレンジジュース",cat:"mix"},
   {id:"cranberry",name:"クランベリージュース",cat:"mix"},
-  {id:"mint",name:"ミント",cat:"other"},{id:"egg_white",name:"卵白",cat:"other"},{id:"salt",name:"塩",cat:"other"}
+  {id:"mint",name:"ミント",cat:"other"},{id:"egg_white",name:"卵白",cat:"other"},{id:"salt",name:"塩",cat:"other"},
+  {id:"olive",name:"オリーブ",cat:"other"},
+  {id:"dark_rum",name:"ダークラム",cat:"base"},{id:"cachaca",name:"カシャッサ",cat:"base"},{id:"absinthe",name:"アブサン",cat:"base"},
+  {id:"maraschino",name:"マラスキーノ",cat:"mod"},{id:"green_chartreuse",name:"グリーンシャルトリューズ",cat:"mod"},
+  {id:"aperol",name:"アペロール",cat:"mod"},{id:"amaretto",name:"アマレット",cat:"mod"},
+  {id:"coffee_liqueur",name:"コーヒーリキュール",cat:"mod"},{id:"peach_liqueur",name:"ピーチリキュール",cat:"mod"},
+  {id:"blue_curacao",name:"ブルーキュラソー",cat:"mod"},{id:"melon_liqueur",name:"メロンリキュール",cat:"mod"},
+  {id:"drambuie",name:"ドランブイ",cat:"mod"},{id:"benedictine",name:"ベネディクティン",cat:"mod"},
+  {id:"cherry_liqueur",name:"チェリーリキュール",cat:"mod"},{id:"cassis",name:"カシスリキュール",cat:"mod"},
+  {id:"creme_cacao",name:"カカオリキュール",cat:"mod"},{id:"creme_menthe",name:"ミントリキュール",cat:"mod"},
+  {id:"orgeat",name:"オルゲート（アーモンド）",cat:"cs"},
+  {id:"pineapple",name:"パイナップルジュース",cat:"mix"},{id:"tomato_juice",name:"トマトジュース",cat:"mix"},
+  {id:"ginger_beer",name:"ジンジャービア",cat:"mix"},{id:"sparkling_wine",name:"スパークリングワイン",cat:"mix"},
+  {id:"white_wine",name:"白ワイン",cat:"mix"},{id:"red_wine",name:"赤ワイン",cat:"mix"},{id:"coffee",name:"エスプレッソ／濃いコーヒー",cat:"mix"},
+  {id:"cream",name:"生クリーム",cat:"other"},{id:"coconut_cream",name:"ココナッツクリーム",cat:"other"}
 ];
 var NAME = {}; INGREDIENTS.forEach(function(i){ NAME[i.id]=i.name; });
 
@@ -171,18 +185,23 @@ var COCKTAILS = [
   {id:"gimlet",name:"ギムレット",m:"shake",req:["gin","lime","syrup"],r:"ジン45 : ライム15 : シロップ10〜15"},
   {id:"gin_sour",name:"ジンサワー",m:"shake",req:["gin","lemon","syrup"],r:"ジン45 : レモン20 : シロップ15"},
   {id:"white_lady",name:"ホワイトレディ",m:"shake",req:["gin","cointreau","lemon"],r:"ジン30 : コアントロー15 : レモン15"},
+  {id:"white_lady_egg",name:"ホワイトレディ（卵白）",m:"shake",req:["gin","cointreau","lemon","egg_white"],r:"ジン30・コアントロー15・レモン15＋卵白。氷なしでドライシェイク→氷で本振り。泡がまろやか"},
+  {id:"gin_sour_egg",name:"ジンサワー（卵白）",m:"shake",req:["gin","lemon","syrup","egg_white"],r:"ジン45・レモン20・シロップ15＋卵白。ドライシェイク→氷で本振り"},
   {id:"pink_gin",name:"ピンクジン",m:"stir",req:["gin","angostura"],r:"ジン60 ＋ アンゴスチュラ2〜3滴を氷でステア"},
   {id:"gin_ricky",name:"ジンリッキー",m:"build",req:["gin","lime","soda"],r:"ジン45＋ライム1/2個、炭酸で満たす（無糖）"},
   {id:"tom_collins",name:"トム・コリンズ",m:"shaketop",req:["gin","lemon","syrup","soda"],r:"ジン45・レモン20・シロップ15をシェイク→氷グラス→炭酸"},
   {id:"gin_tonic",name:"ジントニック",m:"build",req:["gin","tonic","lime"],r:"ジン45＋トニック、ライム添え"},
   {id:"gin_buck",name:"ジンバック",m:"build",req:["gin","ginger_ale","lemon"],r:"ジン45＋ジンジャーエール、レモンひと搾り"},
   {id:"martini",name:"マティーニ",m:"stir",req:["gin","dry_vermouth"],r:"ジン60 : ドライベルモット10 をステア"},
+  {id:"martini_olive",name:"マティーニ（オリーブ）",m:"stir",req:["gin","dry_vermouth","olive"],r:"ジン60・ドライベルモット10をステア→冷えたグラスに注ぎ、オリーブを沈める"},
+  {id:"gibson",name:"ギブソン",m:"stir",req:["gin","dry_vermouth"],r:"マティーニと同配合。飾りをパールオニオンにした版（オリーブの代わり）"},
   {id:"martinez",name:"マルティネス",m:"stir",req:["gin","sweet_vermouth","cointreau","angostura"],r:"ジン45・スイートベルモット15・コアントロー1tsp・ビターズ1滴"},
   {id:"negroni",name:"ネグローニ",m:"stir",req:["gin","sweet_vermouth","campari"],r:"ジン30 : スイートベルモット30 : カンパリ30"},
   {id:"southside",name:"サウスサイド",m:"shake",req:["gin","lime","syrup","mint"],r:"ジン45・ライム15・シロップ15・ミント、シェイク"},
   {id:"bees_knees",name:"ビーズニー",m:"shake",req:["gin","lemon","honey"],r:"ジン45・レモン20・ハニーシロップ15"},
   {id:"daiquiri",name:"ダイキリ",m:"shake",req:[["white_rum","agricole"],"lime","syrup"],r:"ラム45 : ライム15 : シロップ15"},
   {id:"rum_sour",name:"ラムサワー",m:"shake",req:[["white_rum","agricole"],"lemon","syrup"],r:"ラム45 : レモン20 : シロップ15"},
+  {id:"rum_sour_egg",name:"ラムサワー（卵白）",m:"shake",req:[["white_rum","agricole"],"lemon","syrup","egg_white"],r:"ラム45・レモン20・シロップ15＋卵白。ドライシェイク→氷で本振り"},
   {id:"xyz",name:"XYZ",m:"shake",req:[["white_rum","agricole"],"cointreau","lemon"],r:"ホワイトラム30 : コアントロー15 : レモン15"},
   {id:"mojito",name:"モヒート",m:"build",req:[["white_rum","agricole"],"lime","syrup","mint","soda"],r:"ラム45・ライム・シロップ・ミントを潰し、炭酸で満たす"},
   {id:"rum_ricky",name:"ラムリッキー",m:"build",req:[["white_rum","agricole"],"lime","soda"],r:"ラム45＋ライム、炭酸で満たす（無糖）"},
@@ -198,11 +217,15 @@ var COCKTAILS = [
   {id:"manhattan",name:"マンハッタン",m:"stir",req:["whiskey","sweet_vermouth","angostura"],r:"ウイスキー45 : スイートベルモット15 ＋ビターズ2滴"},
   {id:"boulevardier",name:"ブルヴァルディエ",m:"stir",req:["whiskey","sweet_vermouth","campari"],r:"ウイスキー30 : スイートベルモット30 : カンパリ30"},
   {id:"whiskey_coke",name:"ウイスキーコーク",m:"build",req:["whiskey","cola"],r:"ウイスキー45＋コーラ、ライム添え"},
-  {id:"margarita",name:"マルガリータ",m:"shake",req:["tequila","cointreau","lime"],r:"テキーラ30 : コアントロー15 : ライム15（塩スノー）"},
+  {id:"margarita",name:"マルガリータ",m:"shake",req:["tequila","cointreau","lime"],r:"テキーラ30 : コアントロー15 : ライム15"},
+  {id:"margarita_salt",name:"マルガリータ（塩スノー）",m:"shake",req:["tequila","cointreau","lime","salt"],r:"テキーラ30・コアントロー15・ライム15。グラスの縁にライム（orレモン）を塗り、塩をつけてから注ぐ"},
   {id:"paloma",name:"パロマ",m:"build",req:["tequila","grapefruit","soda","lime"],r:"テキーラ45＋GFジュース＋炭酸、ライム"},
   {id:"tequila_sunrise",name:"テキーラサンライズ",m:"build",req:["tequila","orange_juice","grenadine"],r:"テキーラ45＋OJ、グレナデンを沈める"},
   {id:"tequila_sour",name:"テキーラサワー",m:"shake",req:["tequila","lemon","syrup"],r:"テキーラ45・レモン20・シロップ15"},
   {id:"moscow_mule",name:"モスコミュール",m:"build",req:["vodka","ginger_ale","lime"],r:"ウォッカ45＋ジンジャーエール＋ライム"},
+  {id:"vodka_soda",name:"ウォッカソーダ",m:"build",req:["vodka","soda"],r:"ウォッカ45＋炭酸、たっぷり氷（無糖）"},
+  {id:"vodka_tonic",name:"ウォッカトニック",m:"build",req:["vodka","tonic"],r:"ウォッカ45＋トニック、ライム添え"},
+  {id:"vodka_ricky",name:"ウォッカリッキー",m:"build",req:["vodka","lime","soda"],r:"ウォッカ45＋ライム、炭酸で満たす（無糖）"},
   {id:"cosmopolitan",name:"コスモポリタン",m:"shake",req:["vodka","cointreau","cranberry","lime"],r:"ウォッカ30・コアントロー15・クランベリー15・ライム10"},
   {id:"screwdriver",name:"スクリュードライバー",m:"build",req:["vodka","orange_juice"],r:"ウォッカ45＋オレンジジュース"},
   {id:"salty_dog",name:"ソルティドッグ",m:"build",req:["vodka","grapefruit","salt"],r:"ウォッカ45＋GFジュース、塩スノー"},
@@ -210,7 +233,64 @@ var COCKTAILS = [
   {id:"campari_soda",name:"カンパリソーダ",m:"build",req:["campari","soda"],r:"カンパリ45＋炭酸"},
   {id:"campari_orange",name:"カンパリオレンジ",m:"build",req:["campari","orange_juice"],r:"カンパリ45＋オレンジジュース"},
   {id:"sidecar",name:"サイドカー",m:"shake",req:["brandy","cointreau","lemon"],r:"ブランデー30 : コアントロー15 : レモン15"},
-  {id:"between_sheets",name:"ビトゥイーン・ザ・シーツ",m:"shake",req:["brandy",["white_rum","agricole"],"cointreau","lemon"],r:"ブランデー・ラム・コアントロー各20＋レモン10"}
+  {id:"between_sheets",name:"ビトゥイーン・ザ・シーツ",m:"shake",req:["brandy",["white_rum","agricole"],"cointreau","lemon"],r:"ブランデー・ラム・コアントロー各20＋レモン10"},
+
+  {id:"aviation",name:"アビエーション",m:"shake",req:["gin","maraschino","lemon"],r:"ジン45・マラスキーノ15・レモン15"},
+  {id:"last_word",name:"ラスト・ワード",m:"shake",req:["gin","green_chartreuse","maraschino","lime"],r:"ジン・グリーンシャルトリューズ・マラスキーノ・ライム 各20（等量）"},
+  {id:"french_75",name:"フレンチ75",m:"shaketop",req:["gin","lemon","syrup","sparkling_wine"],r:"ジン30・レモン15・シロップ10をシェイク→スパークリングで満たす"},
+  {id:"gin_fizz",name:"ジンフィズ",m:"shaketop",req:["gin","lemon","syrup","soda"],r:"ジン45・レモン20・シロップ15をシェイク→炭酸"},
+  {id:"corpse_reviver",name:"コープス・リバイバー#2",m:"shake",req:["gin","cointreau","lemon","absinthe"],r:"ジン・コアントロー・レモン各20。アブサンでグラスを香付け"},
+  {id:"bramble",name:"ブランブル",m:"build",req:["gin","lemon","syrup","cassis"],r:"ジン45・レモン20・シロップ10を氷でビルド→カシスを上から回しかける"},
+  {id:"singapore_sling",name:"シンガポール・スリング",m:"shake",req:["gin","cherry_liqueur","pineapple","lime","grenadine"],r:"ジン30・チェリーリキュール15・パイナップル・ライム・グレナデン少々"},
+  {id:"bijou",name:"ビジュー",m:"stir",req:["gin","sweet_vermouth","green_chartreuse"],r:"ジン・スイートベルモット・グリーンシャルトリューズ 各20＋ビターズ"},
+  {id:"vesper",name:"ヴェスパー",m:"stir",req:["gin","vodka","dry_vermouth"],r:"ジン60・ウォッカ15・ドライベルモット少々（本来はリレ）"},
+
+  {id:"mai_tai",name:"マイタイ",m:"shake",req:[["white_rum","agricole","dark_rum"],"cointreau","lime","orgeat"],r:"ラム45・コアントロー15・ライム20・オルゲート10"},
+  {id:"pina_colada",name:"ピニャコラーダ",m:"shake",req:[["white_rum","agricole","dark_rum"],"coconut_cream","pineapple"],r:"ラム45・ココナッツクリーム30・パイナップル90"},
+  {id:"dark_stormy",name:"ダーク&ストーミー",m:"build",req:["dark_rum","ginger_beer","lime"],r:"ダークラム45＋ジンジャービア、ライム"},
+  {id:"painkiller",name:"ペインキラー",m:"shake",req:["dark_rum","pineapple","orange_juice","coconut_cream"],r:"ダークラム60・パイナップル・OJ・ココナッツクリーム"},
+  {id:"caipirinha",name:"カイピリーニャ",m:"build",req:["cachaca","lime","syrup"],r:"カシャッサ45・ライム半個を潰し・シロップ、氷"},
+  {id:"hemingway",name:"ヘミングウェイ・ダイキリ",m:"shake",req:[["white_rum","agricole"],"maraschino","grapefruit","lime"],r:"ラム45・マラスキーノ・グレープフルーツ・ライム"},
+  {id:"blue_hawaii",name:"ブルーハワイ",m:"shake",req:[["white_rum","agricole"],"blue_curacao","pineapple","lemon"],r:"ラム30・ブルーキュラソー15・パイナップル・レモン"},
+  {id:"bacardi_cocktail",name:"バカルディ・カクテル",m:"shake",req:["white_rum","lime","grenadine"],r:"ホワイトラム45・ライム15・グレナデン10"},
+
+  {id:"mint_julep",name:"ミントジュレップ",m:"build",req:["whiskey","mint","syrup"],r:"ウイスキー60・ミント・シロップ、クラッシュアイス"},
+  {id:"sazerac",name:"サゼラック",m:"stir",req:["whiskey","absinthe","syrup","angostura"],r:"アブサンでグラスを香付け→ウイスキー60・シロップ・ビターズをステア"},
+  {id:"new_york_sour",name:"ニューヨークサワー",m:"shake",req:["whiskey","lemon","syrup","red_wine"],r:"ウイスキーサワーを作り、赤ワインを上に浮かべる"},
+  {id:"rusty_nail",name:"ラスティネイル",m:"build",req:["whiskey","drambuie"],r:"ウイスキー45・ドランブイ25、氷でステア"},
+  {id:"godfather",name:"ゴッドファーザー",m:"build",req:["whiskey","amaretto"],r:"ウイスキー45・アマレット15、氷"},
+  {id:"whiskey_smash",name:"ウイスキースマッシュ",m:"shake",req:["whiskey","lemon","syrup","mint"],r:"ウイスキー45・レモン20・シロップ15・ミント"},
+  {id:"vieux_carre",name:"ヴュー・カレ",m:"stir",req:["whiskey","brandy","sweet_vermouth","benedictine","angostura"],r:"ウイスキー・ブランデー・スイートベルモット各20・ベネディクティン・ビターズ"},
+  {id:"irish_coffee",name:"アイリッシュコーヒー",m:"build",req:["whiskey","coffee","syrup","cream"],r:"温かいコーヒーにウイスキー・砂糖、上に生クリーム"},
+  {id:"amaretto_sour",name:"アマレットサワー",m:"shake",req:["amaretto","lemon","syrup"],r:"アマレット45・レモン20・シロップ10"},
+
+  {id:"el_diablo",name:"エル・ディアブロ",m:"build",req:["tequila","cassis","lime","ginger_ale"],r:"テキーラ・カシス・ライム→ジンジャーエールで満たす"},
+  {id:"matador",name:"マタドール",m:"shake",req:["tequila","pineapple","lime"],r:"テキーラ30・パイナップル45・ライム15"},
+  {id:"mexican_mule",name:"メキシカン・ミュール",m:"build",req:["tequila","ginger_beer","lime"],r:"テキーラ45＋ジンジャービア＋ライム"},
+  {id:"tommys_margarita",name:"トミーズ・マルガリータ",m:"shake",req:["tequila","lime","honey"],r:"テキーラ45・ライム20・アガベ（はちみつ）15"},
+
+  {id:"espresso_martini",name:"エスプレッソマティーニ",m:"shake",req:["vodka","coffee_liqueur","coffee"],r:"ウォッカ30・コーヒーリキュール15・エスプレッソ30をシェイク"},
+  {id:"white_russian",name:"ホワイト・ルシアン",m:"build",req:["vodka","coffee_liqueur","cream"],r:"ウォッカ45・コーヒーリキュール20、上に生クリーム"},
+  {id:"black_russian",name:"ブラック・ルシアン",m:"build",req:["vodka","coffee_liqueur"],r:"ウォッカ45・コーヒーリキュール20、氷"},
+  {id:"bloody_mary",name:"ブラッディ・マリー",m:"build",req:["vodka","tomato_juice","lemon"],r:"ウォッカ45・トマトジュース・レモン（塩胡椒・タバスコ好みで）"},
+  {id:"sea_breeze",name:"シーブリーズ",m:"build",req:["vodka","cranberry","grapefruit"],r:"ウォッカ45・クランベリー・グレープフルーツ"},
+  {id:"cape_codder",name:"ケープコッダー",m:"build",req:["vodka","cranberry","lime"],r:"ウォッカ45・クランベリー、ライム"},
+  {id:"woo_woo",name:"ウーウー",m:"build",req:["vodka","peach_liqueur","cranberry"],r:"ウォッカ30・ピーチ15・クランベリー"},
+  {id:"sex_on_the_beach",name:"セックス・オン・ザ・ビーチ",m:"build",req:["vodka","peach_liqueur","cranberry","orange_juice"],r:"ウォッカ30・ピーチ15・クランベリー・OJ"},
+  {id:"kamikaze",name:"カミカゼ",m:"shake",req:["vodka","cointreau","lime"],r:"ウォッカ30・コアントロー15・ライム15"},
+  {id:"lemon_drop",name:"レモンドロップ",m:"shake",req:["vodka","cointreau","lemon","syrup"],r:"ウォッカ40・コアントロー15・レモン15・シロップ少々"},
+  {id:"blue_lagoon",name:"ブルーラグーン",m:"build",req:["vodka","blue_curacao","lemon","syrup","soda"],r:"ウォッカ30・ブルーキュラソー20・レモン・シロップ→炭酸"},
+
+  {id:"brandy_alexander",name:"ブランデー・アレキサンダー",m:"shake",req:["brandy","creme_cacao","cream"],r:"ブランデー30・カカオリキュール30・生クリーム30"},
+  {id:"stinger",name:"スティンガー",m:"shake",req:["brandy","creme_menthe"],r:"ブランデー40・ホワイトミントリキュール20"},
+  {id:"grasshopper",name:"グラスホッパー",m:"shake",req:["creme_menthe","creme_cacao","cream"],r:"ミントリキュール・カカオリキュール・生クリーム 各30"},
+
+  {id:"aperol_spritz",name:"アペロール・スプリッツ",m:"build",req:["aperol","sparkling_wine","soda"],r:"アペロール60・スパークリング90・炭酸少々（3:2:1）"},
+  {id:"negroni_sbagliato",name:"ネグローニ・スバリアート",m:"build",req:["campari","sweet_vermouth","sparkling_wine"],r:"カンパリ・スイートベルモット各30＋スパークリング"},
+  {id:"mimosa",name:"ミモザ",m:"build",req:["sparkling_wine","orange_juice"],r:"スパークリングとオレンジジュースを等量"},
+  {id:"kir_royal",name:"キール・ロワイヤル",m:"build",req:["sparkling_wine","cassis"],r:"スパークリング＋カシス少々"},
+  {id:"kir",name:"キール",m:"build",req:["white_wine","cassis"],r:"白ワイン＋カシス少々"},
+  {id:"midori_sour",name:"ミドリサワー",m:"shaketop",req:["melon_liqueur","lemon","syrup","soda"],r:"メロンリキュール45・レモン・シロップ→炭酸"}
 ];
 var CMAP = {}; COCKTAILS.forEach(function(c){ CMAP[c.id]=c; });
 var METHOD = {shake:"シェイク",stir:"ステア",build:"ビルド",shaketop:"シェイク→炭酸"};
@@ -273,20 +353,20 @@ function missLabel(req){
 }
 var GROUPS = [
   {key:"gin",label:"ジン"},{key:"rum",label:"ラム"},{key:"whiskey",label:"ウイスキー"},
-  {key:"tequila",label:"テキーラ"},{key:"vodka",label:"ウォッカ"},{key:"campari",label:"カンパリ"},
-  {key:"brandy",label:"ブランデー"}
+  {key:"tequila",label:"テキーラ"},{key:"vodka",label:"ウォッカ"},{key:"brandy",label:"ブランデー"},
+  {key:"campari",label:"カンパリ"},{key:"other",label:"その他・食前酒"}
 ];
 function flat(req){ var out=[]; req.forEach(function(r){ Array.isArray(r)?out.push.apply(out,r):out.push(r); }); return out; }
 function baseGroupOf(c){
   var f = flat(c.req);
   if(f.indexOf("gin")>-1) return "gin";
-  if(f.indexOf("white_rum")>-1 || f.indexOf("agricole")>-1) return "rum";
+  if(f.indexOf("white_rum")>-1 || f.indexOf("agricole")>-1 || f.indexOf("dark_rum")>-1 || f.indexOf("cachaca")>-1) return "rum";
   if(f.indexOf("whiskey")>-1) return "whiskey";
   if(f.indexOf("tequila")>-1) return "tequila";
   if(f.indexOf("vodka")>-1) return "vodka";
   if(f.indexOf("brandy")>-1) return "brandy";
   if(f.indexOf("campari")>-1) return "campari";
-  return "gin";
+  return "other";
 }
 
 /* ---------------- render ---------------- */
